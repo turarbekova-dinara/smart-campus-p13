@@ -61,7 +61,8 @@ export function evaluateBooking(
   if (duration > MAX_DURATION_MIN) {
     return {
       kind: 'unavailable',
-      message: `Duration of ${duration} min exceeds the ${MAX_DURATION_MIN}-minute limit. Reduce it to ${MAX_DURATION_MIN} min or less.`,
+      // Issue #1: say by how much the limit is exceeded and what to do next.
+      message: `Duration of ${duration} min is ${duration - MAX_DURATION_MIN} min over the ${MAX_DURATION_MIN}-minute (${MAX_DURATION_MIN / 60}-hour) limit. Choose ${MAX_DURATION_MIN} min or less.`,
       reason: 'duration-too-long',
     };
   }
