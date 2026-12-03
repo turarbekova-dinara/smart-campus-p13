@@ -28,6 +28,7 @@ describe('Issue #2 — duration boundary and feedback (AC2, AC6)', () => {
     expect(v.message).toContain('1 min over');
     expect(v.message).toContain('120-minute');
     expect(v.message).toMatch(/Choose 120 min or less/);
+    expect(v.message).toContain('(2-hour)'); // derived from MAX_DURATION_MIN / 60, not hard-coded
   });
 
   it('duration check wins over overlap and blocked (decision order unchanged)', () => {

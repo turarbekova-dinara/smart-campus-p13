@@ -62,7 +62,7 @@ export function evaluateBooking(
     return {
       kind: 'unavailable',
       // Issue #1: say by how much the limit is exceeded and what to do next.
-      message: `Duration of ${duration} min is ${duration - MAX_DURATION_MIN} min over the ${MAX_DURATION_MIN}-minute (2-hour) limit. Choose ${MAX_DURATION_MIN} min or less, or split the session into two bookings.`,
+      message: `Duration of ${duration} min is ${duration - MAX_DURATION_MIN} min over the ${MAX_DURATION_MIN}-minute (${MAX_DURATION_MIN / 60}-hour) limit. Choose ${MAX_DURATION_MIN} min or less, or split the session into two bookings.`,
       reason: 'duration-too-long',
     };
   }
